@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adobe License Reassignment Simulator</title>
+  <style>
+    :root {
+      --expired: #f0625f;
+      --due-soon: #f4df73;
+      --active: #7ad87a;
+      --permanent: #1f1f1f;
+      --grid: #d8d8d8;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f7f9;
+      color: #1a1a1a;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin-top: 0;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid #333;
+      background: white;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #eaeaea;
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .product-block {
+      background: white;
+      border: 1px solid var(--grid);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .product-title {
+      margin: 0;
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--grid);
+      background: #f0f0f0;
+      font-size: 1.1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--grid);
+      padding: 6px 7px;
+      word-break: break-word;
+      text-align: left;
+    }
+
+    th {
+      background: #fafafa;
+    }
+
+    tr.expired td { background: var(--expired); }
+    tr.due-soon td { background: var(--due-soon); }
+    tr.active td { background: var(--active); }
+    tr.permanent td {
+      background: var(--permanent);
+      color: #fff;
+    }
+
+    .legend {
+      margin-top: 16px;
+      background: white;
+      border: 1px solid var(--grid);
+      border-radius: 8px;
+      padding: 10px;
+      max-width: 420px;
+    }
+
+    .legend-row { display: flex; align-items: center; margin-bottom: 6px; }
+    .swatch {
+      width: 24px;
+      height: 18px;
+      border: 1px solid #888;
+      margin-right: 8px;
+    }
+
+    .log-panel {
+      margin-top: 16px;
+      background: white;
+      border: 1px solid var(--grid);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 180px;
+      overflow: auto;
+    }
+
+    .log-panel ul {
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Adobe License Tracking & Reassignment Simulator</h1>
+    <p class="subtitle">Excel-like grouped tables for Illustrator, InDesign, Photoshop, Adobe CC, and Acrobat.</p>
+
+    <div class="actions">
+      <button id="refreshBtn">Refresh Data</button>
+      <button id="processBtn">Process Next ServiceDesk Ticket</button>
+    </div>
+
+    <div id="tables" class="tables-grid"></div>
+
+    <div class="legend">
+      <strong>Color Legend</strong>
+      <div class="legend-row"><span class="swatch" style="background:#f0625f"></span>Red = expired</div>
+      <div class="legend-row"><span class="swatch" style="background:#f4df73"></span>Yellow = due in 2 days</div>
+      <div class="legend-row"><span class="swatch" style="background:#7ad87a"></span>Green = active</div>
+      <div class="legend-row"><span class="swatch" style="background:#1f1f1f"></span>Black = permanent</div>
+    </div>
+
+    <div class="log-panel">
+      <strong>Automation Log</strong>
+      <ul id="logList"></ul>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
